@@ -1,33 +1,34 @@
 [build-system]
-requires = ["setuptools>=62.0", "setuptools-git-versioning>=2.0"]
+requires = ["setuptools>=77.0", "setuptools-git-versioning>=2.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "diffpy.stretched-nmf"
 dynamic=['version', 'dependencies']
 authors = [
-  { name="Simon Billinge", email="sbillinge@ucsb.edu" },
+  {name="John Halloran", email="jwh2180@columbia.edu"},
 ]
 maintainers = [
-  { name="Simon Billinge", email="sbillinge@ucsb.edu" },
+  {name="Simon Billinge", email="sbillinge@ucsb.edu"},
 ]
 description = "A python package implementing the stretched NMF algorithm."
 keywords = ['diffraction', 'PDF', 'x-ray', 'mapping']
 readme = "README.rst"
-requires-python = ">=3.12, <3.15"
+requires-python = ">=3.13, <3.16"
+license = "BSD-3-Clause"
+license-files = ["LICENSE.rst"]
 classifiers = [
         'Development Status :: 5 - Production/Stable',
         'Environment :: Console',
         'Intended Audience :: Developers',
         'Intended Audience :: Science/Research',
-        'License :: OSI Approved :: BSD License',
         'Operating System :: MacOS :: MacOS X',
         'Operating System :: Microsoft :: Windows',
         'Operating System :: POSIX',
         'Operating System :: Unix',
-        'Programming Language :: Python :: 3.12',
         'Programming Language :: Python :: 3.13',
         'Programming Language :: Python :: 3.14',
+        'Programming Language :: Python :: 3.15',
         'Topic :: Scientific/Engineering :: Physics',
         'Topic :: Scientific/Engineering :: Chemistry',
 ]
@@ -48,15 +49,12 @@ include = ["*"]  # package names should match these glob patterns (["*"] by defa
 exclude = []  # exclude packages matching these glob patterns (empty by default)
 namespaces = false  # to disable scanning PEP 420 namespaces (true by default)
 
-[project.scripts]
-"snmf" = "diffpy.stretched_nmf.snmf_app:main"
-
 [tool.setuptools.dynamic]
 dependencies = {file = ["requirements/pip.txt"]}
 
 [tool.codespell]
-exclude-file = ".codespell/ignore_lines.txt"
-ignore-words = ".codespell/ignore_words.txt"
+exclude-file = ".codespell/ignore-lines.txt"
+ignore-words = ".codespell/ignore-words.txt"
 skip = "*.cif,*.dat"
 
 [tool.docformatter]
@@ -66,6 +64,9 @@ wrap-descriptions = 72
 
 [tool.black]
 line-length = 79
+# Format for the oldest supported Python version, so that black does not
+# need to run on the newest one. The code is valid on the newer versions.
+target-version = ["py313"]
 include = '\.pyi?$'
 exclude = '''
 /(
@@ -86,8 +87,3 @@ exclude = '''
   | tests/data
 )/
 '''
-
-[tool.pytest.ini_options]
-markers = [
-    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
-]

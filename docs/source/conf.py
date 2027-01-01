@@ -20,7 +20,7 @@ from pathlib import Path
 
 # Attempt to import the version dynamically from GitHub tag.
 try:
-    fullversion = version("diffpy.stretched-nmf")
+    fullversion = version("diffpy.stretched_nmf")
 except Exception:
     fullversion = "No version found. The correct version will appear in the released version."  # noqa: E501
 
@@ -30,9 +30,6 @@ except Exception:
 # sys.path.insert(0, str(Path(".").resolve()))
 sys.path.insert(0, str(Path("../..").resolve()))
 sys.path.insert(0, str(Path("../../src").resolve()))
-
-# abbreviations
-ab_authors = "Simon Billinge, John Halloran, Billinge Group members"
 
 # -- General configuration ------------------------------------------------
 
@@ -69,7 +66,10 @@ master_doc = "index"
 
 # General information about the project.
 project = "diffpy.stretched-nmf"
-copyright = "%Y, The Trustees of Columbia University in the City of New York"
+ab_authors, copyright = (
+    "Simon Billinge, John Halloran, Billinge Group members, and contributors to the diffpy.stretched-nmf project",
+    "%Y, The developers of diffpy.stretched-nmf",
+)
 
 # The version info for the project you're documenting, acts as replacement for
 # |version| and |release|, also used in various other places throughout the
@@ -122,7 +122,7 @@ exclude_patterns = ["build"]
 pygments_style = "sphinx"
 
 # A list of ignored prefixes for module index sorting.
-modindex_common_prefix = ["diffpy.stretched_nmf"]
+modindex_common_prefix = ["diffpy.stretched-nmf"]
 
 # Display all warnings for missing links.
 nitpicky = True
@@ -319,7 +319,4 @@ texinfo_documents = [
 
 
 # Example configuration for intersphinx: refer to the Python standard library.
-intersphinx_mapping = {
-    "python": ("https://docs.python.org/3", None),
-    "numpy": ("https://numpy.org/doc/stable", None),
-}
+# intersphinx_mapping = {'http://docs.python.org/': None}

@@ -10,13 +10,16 @@ on:
       - published
   workflow_dispatch:
 
+# The tests only read the repository.
+permissions:
+  contents: read
+
 jobs:
   matrix-coverage:
-    uses: scikit-package/release-scripts/.github/workflows/_matrix-and-codecov-on-merge-to-main.yml@v0
+    uses: scikit-package/release-scripts/.github/workflows/_matrix-and-codecov.yml@0.3.1
     with:
       project: diffpy.stretched-nmf
       c_extension: false
       headless: false
-      release_branch: main
     secrets:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
